@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הרשמה ליום הפתוח · בעברית · תיכון אוניברסיטאי</title>
+<meta name="description" content="נרשמים ליום הפתוח של בעברית · תיכון אוניברסיטאי: 18.12 בבית הספר ו־8.1 בקמפוס הר הצופים.">
+<meta property="og:title" content="הרשמה ליום הפתוח · בעברית">
+<meta property="og:description" content="שישי 18.12 בבית הספר · שישי 8.1 בקמפוס הר הצופים">
+<meta property="og:image" content="img/hero.jpg">
+<meta name="theme-color" content="#F4EEE3">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;900&display=swap" rel="stylesheet"></noscript>
+<style>
+  :root {
+    --bg: #F4EEE3;
+    --burgundy: #7F0119; --burgundy-soft: #CEAFB5;
+    --teal: #018EAC;     --teal-soft: #CBDDE1;
+    --green: #025D4C;    --green-soft: #ADCEC8;
+    --olive: #28461F;    --sage: #CFE1CA;
+    --radius: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+  body {
+    margin: 0; background: var(--bg); color: var(--olive);
+    font-family: "Rubik", "Assistant", sans-serif; font-size: 17px; line-height: 1.6;
+  }
+  .page { max-width: 640px; margin: 0 auto; padding: 28px 20px 40px; }
+
+  /* ── header ── */
+  header { text-align: center; }
+  .logo { width: min(230px, 62vw); height: auto; display: block; margin: 0 auto; }
+  .divider { width: 56px; height: 3px; background: var(--teal); border-radius: 2px; margin: 16px auto 22px; }
+  h1 {
+    font-weight: 900; color: var(--burgundy); margin: 0;
+    font-size: clamp(36px, 10vw, 54px); line-height: 1.02; letter-spacing: -0.5px;
+  }
+  .lead { margin: 14px auto 30px; max-width: 30em; font-size: 18px; }
+
+  .hero { position: relative; margin: 14px 8px 28px; }
+  .hero::before {
+    content: ""; position: absolute; width: 46%; aspect-ratio: 1;
+    background: var(--burgundy-soft); border-radius: 0 0 0 100%;
+    top: -14px; left: -14px; z-index: 0;
+  }
+  .hero img {
+    position: relative; z-index: 1; display: block; width: 100%; height: auto;
+    border-radius: 18px; border: 5px solid #fff; outline: 1.5px solid var(--burgundy); outline-offset: -1px;
+  }
+
+  /* ── form ── */
+  form { display: grid; gap: 22px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+
+  .field label, .q {
+    display: block; font-weight: 700; color: var(--green); margin-bottom: 7px; font-size: 16px;
+  }
+  .req { color: var(--burgundy); }
+  .hint { font-weight: 400; color: var(--olive); opacity: .8; font-size: 14px; }
+  input[type=text], input[type=tel] {
+    width: 100%; font: inherit; color: var(--olive);
+    background: #fff; border: 1.5px solid var(--sage); border-radius: var(--radius);
+    padding: 12px 14px; min-height: 50px; transition: border-color .15s;
+  }
+  input[type=tel] { direction: ltr; text-align: right; }
+  input::placeholder { color: #28461f80; }
+  input:focus { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px #018eac26; }
+  .field.invalid input { border-color: var(--burgundy); }
+  .err { display: none; color: var(--burgundy); font-size: 14px; margin-top: 5px; }
+  .invalid .err { display: block; }
+
+  fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  legend { padding: 0; }
+
+  /* day choice: one colour pair per card */
+  .days { display: grid; gap: 12px; }
+  .choice { position: relative; display: block; cursor: pointer; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .card {
+    display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px;
+    padding: 16px 18px; border-radius: var(--radius); border: 2px solid transparent;
+    transition: border-color .15s, transform .15s;
+  }
+  .card strong { display: block; font-weight: 900; font-size: 19px; line-height: 1.25; }
+  .card span { display: block; font-size: 15px; }
+  .c-school .card { background: var(--teal-soft); color: var(--teal); }
+  .c-school .card span { color: var(--olive); }
+  .c-campus .card { background: var(--green-soft); color: var(--green); }
+  .c-campus .card span { color: var(--olive); }
+  .c-both .card { background: var(--burgundy-soft); color: var(--burgundy); }
+  .c-both .card span { color: var(--olive); }
+  .tick {
+    width: 28px; height: 28px; border-radius: 50%; border: 2px solid currentColor;
+    display: grid; place-items: center; background: #ffffff90;
+  }
+  .tick svg { width: 16px; height: 16px; opacity: 0; }
+  .choice input:checked + .card { border-color: currentColor; }
+  .choice input:checked + .card .tick { background: currentColor; }
+  .choice input:checked + .card .tick svg { opacity: 1; }
+  .choice input:focus-visible + .card { box-shadow: 0 0 0 3px #018eac40; }
+  .choice:active .card { transform: scale(.99); }
+
+  .pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .pill { position: relative; cursor: pointer; }
+  .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill span {
+    display: inline-block; padding: 11px 22px; border-radius: 999px; min-width: 120px; text-align: center;
+    background: #fff; border: 1.5px solid var(--sage); font-weight: 500; transition: all .15s;
+  }
+  .pill input:checked + span { background: var(--green); border-color: var(--green); color: #fff; }
+  .pill input:focus-visible + span { box-shadow: 0 0 0 3px #018eac40; }
+  fieldset.invalid .q { color: var(--burgundy); }
+
+  .wa {
+    display: flex; align-items: center; gap: 14px; margin-top: 12px;
+    padding: 14px 16px; border-radius: var(--radius); background: var(--sage); color: var(--green);
+    text-decoration: none; transition: box-shadow .2s;
+  }
+  .wa .ic {
+    flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--green);
+    display: grid; place-items: center;
+  }
+  .wa .ic svg { width: 22px; height: 22px; }
+  .wa b { display: block; font-weight: 700; }
+  .wa small { display: block; color: var(--olive); font-size: 14px; }
+  .wa.nudge { box-shadow: 0 0 0 2.5px var(--green); }
+
+  .hp { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  button[type=submit] {
+    font: inherit; font-weight: 700; font-size: 19px; color: #fff; background: var(--burgundy);
+    border: 0; border-radius: 999px; padding: 15px 24px; min-height: 56px; cursor: pointer;
+    width: 100%; margin-top: 4px; transition: opacity .15s, transform .15s;
+  }
+  button[type=submit]:hover { opacity: .92; }
+  button[type=submit]:active { transform: scale(.99); }
+  button[disabled] { opacity: .6; cursor: wait; }
+  .formmsg { display: none; text-align: center; color: var(--burgundy); font-weight: 500; }
+  .formmsg.show { display: block; }
+  .privacy { text-align: center; font-size: 14px; opacity: .85; margin: -6px 0 0; }
+
+  /* thank-you */
+  .thanks { display: none; text-align: center; padding: 8px 0 4px; }
+  .thanks h2 { font-weight: 900; color: var(--burgundy); font-size: clamp(30px, 8vw, 42px); margin: 0 0 8px; line-height: 1.1; }
+  .thanks p { margin: 0 auto 6px; max-width: 28em; }
+  .thanks .wa { text-align: right; margin: 20px 0 0; }
+  .done form { display: none; }
+  .done .thanks { display: block; }
+
+  /* footer */
+  footer { margin-top: 40px; padding-top: 22px; border-top: 2px solid var(--sage); text-align: center; }
+  .motto { font-weight: 900; color: var(--green); font-size: 20px; margin: 0 0 14px; }
+  .social { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+  .social a {
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+    background: var(--teal-soft); color: var(--teal); text-decoration: none; font-weight: 700; font-size: 15px;
+  }
+  .social a svg { width: 20px; height: 20px; }
+  .social a:hover { background: var(--teal); color: #fff; }
+  .booklet { display: inline-block; margin-top: 14px; color: var(--olive); font-size: 15px; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page" id="page">
+  <div class="hero"><img src="img/hero.jpg" alt="תלמיד מציג את המחקר שלו בכנס באולם בקמפוס הר הצופים" width="1200" height="624"></div>
+
+  <header>
+    <img class="logo" src="img/logo.png" alt="בעברית · תיכון אוניברסיטאי · לאהוב דעת, לאהוב אדם" width="1060" height="400">
+    <div class="divider" aria-hidden="true"></div>
+    <h1>נרשמים<br>ליום הפתוח</h1>
+    <p class="lead">בואו להכיר את בעברית מקרוב. ממלאים פעם אחת לכל תלמיד, וזה לוקח פחות מדקה.</p>
+  </header>
+
+  <form id="form" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="firstName">שם פרטי <span class="req">*</span></label>
+        <input type="text" id="firstName" name="firstName" autocomplete="given-name" required maxlength="60">
+        <div class="err">חסר שם פרטי</div>
+      </div>
+      <div class="field">
+        <label for="lastName">שם משפחה <span class="req">*</span></label>
+        <input type="text" id="lastName" name="lastName" autocomplete="family-name" required maxlength="60">
+        <div class="err">חסר שם משפחה</div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="phone">טלפון נייד <span class="req">*</span></label>
+      <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="050-0000000" required maxlength="20">
+      <div class="err">צריך מספר נייד, למשל 052-1234567</div>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="parentName">שם של אחד ההורים <span class="req">*</span></label>
+        <input type="text" id="parentName" name="parentName" required maxlength="80">
+        <div class="err">חסר שם של אחד ההורים</div>
+      </div>
+      <div class="field">
+        <label for="elementary">בית הספר היסודי <span class="req">*</span></label>
+        <input type="text" id="elementary" name="elementary" required maxlength="100">
+        <div class="err">חסר שם בית הספר</div>
+      </div>
+    </div>
+
+    <fieldset id="dayset">
+      <legend class="q">לאיזה יום פתוח מתכוונים להגיע? <span class="req">*</span></legend>
+      <div class="days">
+        <label class="choice c-school">
+          <input type="radio" name="day" value="school" required>
+          <div class="card">
+            <div><strong>יום פתוח בבית הספר</strong><span>שישי 18.12 · <bdi dir="ltr">9:00–12:00</bdi> · בר כוכבא 99</span></div>
+            <div class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
+          </div>
+        </label>
+        <label class="choice c-campus">
+          <input type="radio" name="day" value="campus">
+          <div class="card">
+            <div><strong>יום פתוח בקמפוס הר הצופים</strong><span>שישי 8.1 · 9:00 · האוניברסיטה העברית</span></div>
+            <div class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
+          </div>
+        </label>
+        <label class="choice c-both">
+          <input type="radio" name="day" value="both">
+          <div class="card">
+            <div><strong>לשניהם</strong><span>גם 18.12 בבית הספר וגם 8.1 בהר הצופים</span></div>
+            <div class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3.2 3L13 4.5"/></svg></div>
+          </div>
+        </label>
+      </div>
+      <div class="err">בחרו יום אחד, או את שניהם</div>
+    </fieldset>
+
+    <fieldset id="waset">
+      <legend class="q">כבר הצטרפתם לקבוצת הווטסאפ לעדכונים? <span class="req">*</span></legend>
+      <div class="pills">
+        <label class="pill"><input type="radio" name="whatsapp" value="yes" required><span>כן, אנחנו שם</span></label>
+        <label class="pill"><input type="radio" name="whatsapp" value="no"><span>עוד לא</span></label>
+      </div>
+      <div class="err">סמנו כן או עוד לא</div>
+      <a class="wa" id="walink" href="https://chat.whatsapp.com/FNHup8IuR7q47e3Kn6qcgv" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.9z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.4-2-1-1 .8a4 4 0 0 1-1.9-1.9l.8-1-1-2z"/></svg></span>
+        <span><b>להצטרפות לקבוצת הווטסאפ</b><small>קבוצה שקטה: רק עדכונים, הרשמות וקישורים</small></span>
+      </a>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label>אתר <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <button type="submit" id="submit">שליחה</button>
+    <p class="formmsg" id="formmsg" role="alert"></p>
+    <p class="privacy">הפרטים משמשים רק לתיאום הימים הפתוחים, ונשארים אצל צוות בית הספר.</p>
+  </form>
+
+  <section class="thanks" id="thanks" tabindex="-1" aria-live="polite">
+    <h2>תודה, נרשמתם!</h2>
+    <p id="thanksDay"></p>
+    <p>שמחים שאתם באים להכיר אותנו. מחכים לכם!</p>
+    <a class="wa" href="https://chat.whatsapp.com/FNHup8IuR7q47e3Kn6qcgv" target="_blank" rel="noopener" id="thanksWa">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.9z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.4-2-1-1 .8a4 4 0 0 1-1.9-1.9l.8-1-1-2z"/></svg></span>
+      <span><b>עוד לא בקבוצה? מצטרפים כאן</b><small>שם יוצאים כל העדכונים על הימים הפתוחים</small></span>
+    </a>
+  </section>
+
+  <footer>
+    <p class="motto">לאהוב דעת, לאהוב אדם</p>
+    <div class="social">
+      <a href="https://www.facebook.com/" id="fb" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 8H16V5h-2a4 4 0 0 0-4 4v2H8v3h2v7h3v-7h2.2l.5-3H13V9a1 1 0 0 1 1-1z"/></svg>
+        פייסבוק
+      </a>
+      <a href="https://www.instagram.com/baivrit.uni" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></svg>
+        אינסטגרם
+      </a>
+    </div>
+    <a class="booklet" href="https://baivrit-uni.github.io" target="_blank" rel="noopener">לחוברת ההיכרות הדיגיטלית</a>
+  </footer>
+</main>
+
+<script>
+  // The Google Apps Script web-app URL (ends in /exec). Responses go to the Google Sheet.
+  const ENDPOINT = '';
+
+  const DAY_TEXT = {
+    school: 'נתראה ביום שישי, 18.12, בשעה 9:00, בבניין בית הספר ברחוב בר כוכבא 99. הכניסה מהשער הכחול, קומה מינוס 1.',
+    campus: 'נתראה ביום שישי, 8.1, בשעה 9:00, בקמפוס הר הצופים של האוניברסיטה העברית.',
+    both: 'נתראה פעמיים: ביום שישי 18.12 בבית הספר, וביום שישי 8.1 בקמפוס הר הצופים.'
+  };
+
+  const form = document.getElementById('form');
+  const msg = document.getElementById('formmsg');
+  const btn = document.getElementById('submit');
+  const waLink = document.getElementById('walink');
+
+  form.addEventListener('change', e => {
+    if (e.target.name === 'whatsapp') waLink.classList.toggle('nudge', e.target.value === 'no');
+    const holder = e.target.closest('.field, fieldset');
+    if (holder) holder.classList.remove('invalid');
+  });
+  form.addEventListener('input', e => {
+    const f = e.target.closest('.field');
+    if (f && f.classList.contains('invalid') && valid(e.target)) f.classList.remove('invalid');
+  });
+
+  const phoneOk = v => /^(\+?972|0)5\d{8}$/.test(v.replace(/[\s\-().]/g, ''));
+  function valid(input) {
+    const v = input.value.trim();
+    if (input.name === 'phone') return phoneOk(v);
+    return v.length > 0;
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.classList.remove('show');
+    let first = null;
+    form.querySelectorAll('.field input').forEach(i => {
+      const ok = valid(i);
+      i.closest('.field').classList.toggle('invalid', !ok);
+      i.setAttribute('aria-invalid', String(!ok));
+      if (!ok && !first) first = i;
+    });
+    ['day', 'whatsapp'].forEach(n => {
+      const set = form.querySelector(`input[name=${n}]`).closest('fieldset');
+      const ok = !!form.querySelector(`input[name=${n}]:checked`);
+      set.classList.toggle('invalid', !ok);
+      if (!ok && !first) first = set.querySelector('input');
+    });
+    if (first) {
+      first.closest('.field, fieldset').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      first.focus({ preventScroll: true });
+      return;
+    }
+
+    const fd = new FormData(form);
+    const payload = Object.fromEntries(fd.entries());
+    Object.keys(payload).forEach(k => payload[k] = String(payload[k]).trim());
+
+    if (!ENDPOINT) {
+      msg.textContent = 'הטופס עוד לא מחובר לגיליון. נסו שוב בעוד קצת.';
+      msg.classList.add('show');
+      return;
+    }
+
+    btn.disabled = true; btn.textContent = 'שולחים...';
+    try {
+      const res = await fetch(ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (!out.ok) throw new Error(out.error || 'failed');
+      document.getElementById('thanksDay').textContent = DAY_TEXT[payload.day] || '';
+      document.getElementById('thanksWa').style.display = payload.whatsapp === 'yes' ? 'none' : '';
+      document.getElementById('page').classList.add('done');
+      const t = document.getElementById('thanks');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      t.focus({ preventScroll: true });
+    } catch (err) {
+      msg.textContent = 'משהו לא עבר. בדקו את החיבור לאינטרנט ונסו שוב.';
+      msg.classList.add('show');
+      btn.disabled = false; btn.textContent = 'שליחה';
+    }
+  });
+</script>
+</body>
+</html>
